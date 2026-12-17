@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Álvaro Iregui · Física y química para el aula</title>
+<meta name="description" content="Proyectos de Álvaro Iregui para aprender química. Dibuja moléculas, practica formulación inorgánica y resuelve cálculos con disoluciones y reacciones químicas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M20 5 36 34H4Z' fill='white' stroke='%23336ca9' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202b;--blue:#336da6;--muted:#525f6f;--line:#dde3e8;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#fff}
+body,h1,h2,h3,p{margin:0}
+body{max-width:1200px;margin:auto;padding:0 clamp(20px,5vw,62px)}
+a{color:inherit;text-decoration:none}
+button{color:inherit;font:inherit;border:0;background:none;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
+header,nav,.gh,.languages,footer,h2,.source,h3 a{display:flex;align-items:center}
+header,footer,h3 a{justify-content:space-between}
+header{height:82px;border-bottom:1px solid var(--line)}
+.wordmark{font-size:clamp(21px,2.4vw,27px);line-height:1;letter-spacing:-.055em;font-weight:700;white-space:nowrap}
+.wordmark span{color:#5485ae}
+.wordmark b{background:linear-gradient(to bottom,#5485ae 0 32%,#17202b 32%);background-clip:text;-webkit-background-clip:text;color:transparent}
+nav{gap:20px;font-size:14px;font-weight:600}
+.gh,.source{gap:7px;min-height:40px}
+.gh:hover,.source:hover{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.languages{gap:2px;position:relative;padding-left:17px}
+.languages:before{content:'';position:absolute;left:0;height:20px;width:1px;background:var(--line)}
+.languages button{font-size:13px;border-radius:8px;min-width:36px;height:34px;color:#596472}
+.languages [aria-pressed=true]{background:#e8f1fa;color:#20598d}
+.hero{display:flex;align-items:center;justify-content:space-between;padding:clamp(35px,4.6vw,65px) 0}
+.intro{flex:1}
+h1{font-size:clamp(48px,5.6vw,76px);line-height:1.04;letter-spacing:-.066em;font-weight:650}
+em{display:block;color:var(--blue);font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.05em;font-size:1.08em}
+.intro p{font-size:clamp(16px,1.42vw,19px);color:var(--muted);max-width:540px;line-height:1.55;margin-top:20px;text-wrap:pretty}
+.orbit{width:37%;max-width:390px;margin-right:2%;color:var(--blue)}
+h2{gap:20px;font-size:14px;letter-spacing:.11em;text-transform:uppercase;font-weight:650;margin-bottom:23px}
+h2:after{content:'';height:1px;background:var(--line);flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
+article{display:flex;flex-direction:column;position:relative;min-width:0}
+.cover{border-radius:16px;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(var(--dot) .8px,transparent 1px) center/16px 16px,var(--paper);aspect-ratio:2.05}
+.sky{--paper:#e9f2fb;--dot:#cddff1;color:#235781}
+.lilac{--paper:#f0edfc;--dot:#ddd7f3;color:#584497}
+.mint{--paper:#e6f5f0;--dot:#cde7df;color:#176756}
+.cover svg{width:100%;height:100%;position:absolute;inset:0;transition:transform .24s ease}
+.cover{position:relative}
+h3{font-size:clamp(21px,2.05vw,26px);font-weight:650;letter-spacing:-.045em;line-height:1.15;margin:19px 0 10px}
+h3 a{gap:6px}
+h3 a:after{position:absolute;content:'';inset:0;z-index:1;border-radius:15px}
+.arrow{width:22px;height:22px;flex-shrink:0;transition:transform .2s}
+article:has(h3 a:is(:hover,:focus-visible)) .cover svg{transform:scale(1.055)}
+h3 a:is(:focus-visible,:hover){color:var(--blue)}
+h3 a:hover .arrow{transform:translate(2px,-2px)}
+article p{color:var(--muted);font-size:16px;line-height:1.55;margin-bottom:10px;text-wrap:pretty}
+.source{font-size:14px;color:#465362;position:relative;z-index:2;align-self:start;margin-top:auto;font-weight:500}
+footer{padding:21px 0 32px;border-top:1px solid var(--line);margin-top:42px;font-size:14px;color:var(--muted)}
+@media(max-width:850px){.hero .orbit{margin-right:0;width:33%}.grid{gap:20px}article p{font-size:15px}h3{font-size:20px}.arrow{width:18px}}
+@media(max-width:740px){
+ header{height:68px}nav{gap:10px}.languages{padding-left:9px}
+ .grid{grid-template-columns:1fr;gap:32px}.hero{position:relative;padding:40px 0 34px}
+ .hero .orbit{display:none}h1{font-size:clamp(41px,9vw,59px)}.intro p{margin-top:16px}
+ .cover{aspect-ratio:2.32}article p{font-size:16px;margin-bottom:4px}h3{font-size:24px;margin-top:16px}
+ .arrow{width:22px}h2{font-size:13px;margin-bottom:18px}footer{margin-top:32px}
+}
+@media(min-width:510px) and (max-width:740px){body{max-width:590px}}
+@media(max-width:460px){header .gh span,header .gh .arrow{display:none}.gh{padding:0 6px}.gh .mark{width:22px;height:22px}.wordmark{font-size:20px}nav{gap:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+ <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .4a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.46-1.33-5.46-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23A11.55 11.55 0 0 1 12 6.18c1.02 0 2.04.14 3 .41 2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.62-2.81 5.63-5.48 5.93.43.37.81 1.11.81 2.24v3.27c0 .32.22.69.83.58A12 12 0 0 0 12 .4Z"/></symbol>
+</defs>
+</svg>
+<header>
+ <div class="wordmark" aria-label="Álvaro Iregui"><span>∆</span>lvaro Iregu<b>i</b></div>
+ <nav>
+ <a class="gh" href="https://github.com/alvaroiregui" aria-label="GitHub"><svg class="mark" width="19" height="19" aria-hidden="true"><use href="#github"/></svg><span>GitHub</span></a>
+ <div class="languages"><button type="button" lang="es" aria-label="Español" aria-pressed="true">ES</button><button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button></div>
+ </nav>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<h1><span data-en="Physics and chemistry">Física y química</span> <em data-en="for the classroom.">para el aula.</em></h1>
+<p data-en="I’m Álvaro Iregui, a secondary school teacher. I build interactive tools to help my students explore science in class and practise at home.">Soy Álvaro Iregui, profesor de secundaria. Creo herramientas interactivas para que mis alumnos puedan explorar la ciencia en clase y practicar en casa.</p>
+</div>
+<svg class="orbit" aria-hidden="true" viewBox="0 0 390 260" fill="none">
+ <defs>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7.5" cy="7.5" r="1.1" fill="#b9cddd"/></pattern>
+  <radialGradient id="veil"><stop stop-color="white"/><stop offset=".68" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <mask id="vignette"><ellipse cx="195" cy="130" rx="195" ry="130" fill="url(#veil)"/></mask>
+  <radialGradient id="sphere" cx=".28" cy=".2" r=".86"><stop stop-color="#9ac8ef"/><stop offset=".65" stop-color="#427fbd"/><stop offset="1" stop-color="#22588b"/></radialGradient>
+ </defs>
+ <rect width="390" height="260" fill="url(#dots)" mask="url(#vignette)"/>
+ <g transform="translate(195 130) rotate(-17)">
+ <g stroke="currentColor" stroke-width="1.65"><ellipse rx="146" ry="48"/><ellipse rx="137" ry="47" transform="rotate(57)"/><ellipse rx="123" ry="47" transform="rotate(-58)"/></g>
+ <g fill="url(#sphere)" stroke="white" stroke-width="2"><circle r="23"/><circle cx="-126.44" cy="24" r="10"/><circle transform="rotate(57)" cx="118.65" cy="-23.5" r="9"/><circle transform="rotate(-58)" cx="111.48" cy="19.86" r="8"/></g>
+ </g>
+</svg>
+</section>
+<section>
+<h2 data-en="Projects">Proyectos</h2>
+<div class="grid">
+<article>
+<div class="cover sky">
+<svg viewBox="0 0 340 166" aria-hidden="true">
+ <g stroke="currentColor" stroke-width="3.3" stroke-linecap="round" fill="none" stroke-linejoin="round">
+ <path d="M142 39 180 61V105L142 127 104 105V61ZM113 66l29-17m29 18v32m-58 1 29 17M180 61l38-22 26 15M214 41V16m8 25V16" transform="translate(-6 10)"/>
+ </g>
+ <g fill="currentColor" font-family="Arial,sans-serif" font-size="21" font-weight="600"><text x="212" y="21" text-anchor="middle">O</text><text x="241" y="78">H</text></g>
+</svg>
+</div>
+<h3><a href="/trazo/">Trazo<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<p data-en="Draw organic molecules, switch between three representations and check their names. Export your drawings as PNG or SVG.">Dibuja moléculas orgánicas, cambia entre tres representaciones y comprueba su nombre. Exporta los dibujos en PNG o SVG.</p>
+<a class="source" href="https://github.com/alvaroiregui/trazo"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span data-en="View source">Ver código</span></a>
+</article>
+<article>
+<div class="cover lilac">
+<svg viewBox="0 0 340 166" aria-hidden="true" font-family="Arial,sans-serif" fill="currentColor">
+ <g transform="translate(82 47) rotate(-8 42 43)"><rect width="83" height="88" rx="11" stroke="currentColor" stroke-width="2.4" fill="#faf9ff"/><text x="10" y="20" font-size="14">11</text><text x="41.5" y="63" text-anchor="middle" font-weight="600" font-size="39">Na</text></g>
+ <g transform="translate(174 28) rotate(7 42 43)"><rect width="83" height="88" rx="11" fill="currentColor"/><g fill="#fff"><text x="10" y="20" font-size="14">17</text><text x="41.5" y="63" text-anchor="middle" font-weight="600" font-size="39">Cl</text></g></g>
+</svg>
+</div>
+<h3><a href="/quimilab/">QuimiLab<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<p data-en="Practise the periodic table and inorganic nomenclature in short quizzes for Spanish secondary school years 2 and 4. Review mistakes after each round.">Practica la tabla periódica y la formulación inorgánica en partidas de 2.º y 4.º de ESO. Repasa los errores al terminar cada ronda.</p>
+<a class="source" href="https://github.com/alvaroiregui/quimilab"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span data-en="View source">Ver código</span></a>
+</article>
+<article>
+<div class="cover mint">
+<svg viewBox="0 0 340 166" aria-hidden="true" stroke="currentColor" stroke-width="2.75" stroke-linejoin="round" stroke-linecap="round" fill="none">
+ <path d="M116 29h32v39l35 62q5 10-6 10H87q-11 0-6-10l35-62Z" fill="#fbfffe"/>
+ <path d="M103 101q13-8 29-3t27-1l21 35q2 5-4 5H88q-6 0-4-5Z" fill="#76c8b2" stroke="none"/>
+ <path d="M112 29h40m-41 47h14m-21 13h12m-20 14h14m-22 14h12"/>
+ <path d="M199 62h69l-10 12v58q0 8-8 8h-38q-8 0-8-8V72Z" fill="#fbfffe"/>
+ <path d="M207 92q10 3 24 0t24 1v39q0 5-5 5h-38q-5 0-5-5Z" fill="#9dd8c7" stroke="none"/>
+ <path d="M205 78h12m-12 13h8m-8 13h12m-12 13h8"/>
+ <circle cx="221" cy="39" r="5"/><circle cx="237" cy="23" r="3"/>
+</svg>
+</div>
+<h3><a href="/estequiometria/"><span data-en="Stoichiometry">Estequiometría</span><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<p data-en="Use interactive diagrams to trace a path between mass, moles, volume and concentration in reactions and solutions.">Sigue paso a paso la relación entre masa, moles, volumen y concentración con esquemas interactivos de reacciones y disoluciones.</p>
+<a class="source" href="https://github.com/alvaroiregui/estequiometria"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span data-en="View source">Ver código</span></a>
+</article>
+</div>
+</section>
+</main>
+<footer><span>© Álvaro Iregui</span><a class="gh" href="https://github.com/alvaroiregui?tab=repositories"><span data-en="All repositories">Todos los repositorios</span><svg width="15" height="15" aria-hidden="true"><use href="#out"/></svg></a></footer>
+<script>
+const languages=document.querySelectorAll('.languages button');
+function translate(lang){
+ document.documentElement.lang=lang;
+ document.title='Álvaro Iregui · '+(lang==='en'?'Physics and chemistry for the classroom':'Física y química para el aula');
+ for(const el of document.querySelectorAll('[data-en]')){
+  el.dataset.es??=el.textContent;
+  el.textContent=el.dataset[lang];
+ }
+ for(const button of languages)button.setAttribute('aria-pressed',String(button.lang===lang));
+}
+for(const button of languages)button.onclick=()=>{
+ translate(button.lang);
+ try{localStorage.setItem('iregui-language',button.lang)}catch{}
+};
+let language=new URLSearchParams(location.search).get('lang');
+try{language=language||localStorage.getItem('iregui-language')}catch{}
+translate(language==='en'?'en':'es');
+
+// Public projects explicitly tagged "educacion" extend the curated collection.
+const known=new Set(['trazo','quimilab','estequiometria','alvaroiregui.github.io']);
+async function moreProjects(){
+ const grid=document.querySelector('.grid');
+ for(let page=1;page<=10;page++){
+  const result=await fetch('https://api.github.com/users/alvaroiregui/repos?per_page=100&page='+page,{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!result.ok)return;
+  const repos=await result.json();
+  for(const repo of repos){
+   const slug=repo.name;
+   if(known.has(slug.toLowerCase())||repo.private||repo.fork||repo.archived||!repo.has_pages||!repo.topics?.includes('educacion')||!repo.description)continue;
+   if(!/^[a-z0-9][a-z0-9._-]*$/i.test(slug))continue;
+   known.add(slug.toLowerCase());
+   const card=grid.firstElementChild.cloneNode(true);
+   const link=card.querySelector('h3 a');
+   link.firstChild.nodeValue=slug.replace(/[-_]+/g,' ').replace(/^./,c=>c.toUpperCase());
+   link.href='/'+slug+'/';
+   const description=card.querySelector('p');
+   description.textContent=repo.description;
+   description.removeAttribute('data-en');
+   description.removeAttribute('data-es');
+   card.querySelector('.source').href='https://github.com/alvaroiregui/'+slug;
+   card.querySelector('.cover').innerHTML='<svg viewBox="0 0 340 166" aria-hidden="true"><use href="#code" x="125" y="38" width="90" height="90"/></svg>';
+   grid.append(card);
+  }
+  if(repos.length<100)break;
+ }
+}
+moreProjects().catch(()=>{});
+</script>
+</body>
+</html>
