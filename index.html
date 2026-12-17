@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<meta property="og:locale" content="es_ES">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Álvaro Iregui · Física y química para el aula</title>
 <meta name="description" content="Proyectos de Álvaro Iregui para aprender química. Dibuja moléculas, practica formulación inorgánica y resuelve cálculos con disoluciones y reacciones químicas.">
@@ -127,19 +128,19 @@ footer{padding:17px 0 24px;border-top:1px solid var(--line);font-size:14px;color
 <div class="cover"><img src="img/trazo.jpg" width="1363" height="936" alt="La aspirina en el editor de Trazo, con la paleta de anillos y grupos funcionales."></div>
 <h3><a href="/trazo/">Trazo</a></h3>
 <p>Dibuja moléculas orgánicas, cambia entre tres representaciones y comprueba su nombre. Exporta los dibujos en PNG o SVG.</p>
-<a class="source" href="https://github.com/alvaroiregui/trazo"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span>Ver código</span></a>
+<a class="source" aria-label="Ver código de Trazo" href="https://github.com/alvaroiregui/trazo"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span>Ver código</span></a>
 </article>
 <article>
 <div class="cover"><img src="img/quimilab.jpg" width="1363" height="936" alt="Menú de QuimiLab de 4.º de ESO con cuatro actividades de tabla periódica y formulación."></div>
 <h3><a href="/quimilab/">QuimiLab</a></h3>
 <p>Practica la tabla periódica y la formulación inorgánica en partidas de 2.º y 4.º de ESO. Repasa los errores al terminar cada ronda.</p>
-<a class="source" href="https://github.com/alvaroiregui/quimilab"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span>Ver código</span></a>
+<a class="source" aria-label="Ver código de QuimiLab" href="https://github.com/alvaroiregui/quimilab"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span>Ver código</span></a>
 </article>
 <article>
 <div class="cover"><img src="img/estequiometria.jpg" width="1363" height="936" alt="Esquema de Estequiometría con los pasos resaltados para calcular la masa de B a partir de la masa de A."></div>
 <h3><a href="/estequiometria/"><span>Estequiometría</span></a></h3>
 <p>Sigue paso a paso la relación entre masa, moles, volumen y concentración con esquemas interactivos de reacciones y disoluciones.</p>
-<a class="source" href="https://github.com/alvaroiregui/estequiometria"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span>Ver código</span></a>
+<a class="source" aria-label="Ver código de Estequiometría" href="https://github.com/alvaroiregui/estequiometria"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span>Ver código</span></a>
 </article>
 </div>
 </section>
@@ -216,6 +217,7 @@ async function moreProjects(){
    link.href='/'+slug+'/';
    const description=card.querySelector('p');
    description.textContent=repo.description;
+   card.querySelector('.source').setAttribute('aria-label','Ver código de '+link.textContent);
    card.querySelector('.source').href='https://github.com/alvaroiregui/'+slug;
    // Las fichas nuevas pueden incluir su propia captura en la raíz del proyecto.
    const cover=card.querySelector('.cover');
