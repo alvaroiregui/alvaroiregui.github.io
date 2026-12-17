@@ -15,7 +15,7 @@ a{color:inherit;text-decoration:none}
 button{color:inherit;font:inherit;border:0;background:none;cursor:pointer}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:4px}
 header,nav,.gh,.languages,footer,h2,.source,h3 a{display:flex;align-items:center}
-header,footer,h3 a{justify-content:space-between}
+header,footer{justify-content:space-between}
 header{height:82px;border-bottom:1px solid var(--line)}
 .wordmark{font-size:clamp(21px,2.4vw,27px);line-height:1;letter-spacing:-.055em;font-weight:700;white-space:nowrap}
 .wordmark span{color:#5485ae}
@@ -43,32 +43,30 @@ article{display:flex;flex-direction:column;position:relative;min-width:0}
 .mint{--paper:#e6f5f0;--dot:#cde7df;color:#176756}
 .cover svg{width:100%;height:100%;position:absolute;inset:0;transition:transform .24s ease}
 h3{font-size:clamp(21px,2.05vw,26px);font-weight:650;letter-spacing:-.045em;line-height:1.15;margin:19px 0 10px}
-h3 a{gap:6px;overflow-wrap:anywhere}
+h3 a{overflow-wrap:anywhere}
 h3 a:after{position:absolute;content:'';inset:0;z-index:1;border-radius:15px}
-.arrow{width:22px;height:22px;flex-shrink:0;transition:transform .2s}
+
 article:has(h3 a:is(:hover,:focus-visible)) .cover svg{transform:scale(1.055)}
 h3 a:is(:focus-visible,:hover){color:var(--blue)}
-h3 a:hover .arrow{transform:translate(2px,-2px)}
 article p{color:var(--muted);font-size:16px;line-height:1.55;margin-bottom:10px;text-wrap:pretty}
 .source{font-size:14px;color:#465362;position:relative;z-index:2;align-self:start;margin-top:auto;font-weight:500}
 footer{padding:21px 0 32px;border-top:1px solid var(--line);margin-top:42px;font-size:14px;color:var(--muted)}
-@media(max-width:850px){.hero .orbit{margin-right:0;width:33%}.grid{gap:20px}article p{font-size:15px}h3{font-size:20px}.arrow{width:18px}}
+@media(max-width:850px){.hero .orbit{margin-right:0;width:33%}.grid{gap:20px}article p{font-size:15px}h3{font-size:20px}}
 @media(max-width:740px){
  header{height:68px}nav{gap:10px}.languages{padding-left:9px}
  .grid{grid-template-columns:1fr;gap:32px}.hero{position:relative;padding:40px 0 34px}
  .hero .orbit{display:none}h1{font-size:clamp(41px,9vw,59px)}.intro p{margin-top:16px}
  .cover{aspect-ratio:2.32}article p{font-size:16px;margin-bottom:4px}h3{font-size:24px;margin-top:16px}
- .arrow{width:22px}h2{font-size:13px;margin-bottom:18px}footer{margin-top:32px}
+ h2{font-size:13px;margin-bottom:18px}footer{margin-top:32px}
 }
 @media(min-width:510px) and (max-width:740px){body{max-width:590px}}
-@media(max-width:460px){header .gh span,header .gh .arrow{display:none}.gh{padding:0 6px}.gh .mark{width:22px;height:22px}.wordmark{font-size:20px}nav{gap:6px}}
+@media(max-width:460px){header .gh span{display:none}.gh{padding:0 6px}.gh .mark{width:22px;height:22px}.wordmark{font-size:20px}nav{gap:6px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <svg style="position:absolute;width:0;height:0" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
- <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
  <symbol id="code" viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
  <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .4a12 12 0 0 0-3.8 23.38c.6.1.82-.26.82-.58v-2.23c-3.34.73-4.04-1.42-4.04-1.42-.55-1.39-1.34-1.76-1.34-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.85 1.24 1.85 1.24 1.07 1.84 2.81 1.31 3.5 1 .11-.78.42-1.31.76-1.61-2.66-.31-5.46-1.33-5.46-5.94 0-1.31.47-2.38 1.24-3.22-.12-.31-.54-1.53.12-3.18 0 0 1.01-.32 3.3 1.23A11.55 11.55 0 0 1 12 6.18c1.02 0 2.04.14 3 .41 2.29-1.55 3.3-1.23 3.3-1.23.66 1.65.24 2.87.12 3.18a4.63 4.63 0 0 1 1.24 3.22c0 4.62-2.81 5.63-5.48 5.93.43.37.81 1.11.81 2.24v3.27c0 .32.22.69.83.58A12 12 0 0 0 12 .4Z"/></symbol>
 </defs>
@@ -112,7 +110,7 @@ footer{padding:21px 0 32px;border-top:1px solid var(--line);margin-top:42px;font
  <g fill="currentColor" font-family="Arial,sans-serif" font-size="21" font-weight="600"><text x="212" y="21" text-anchor="middle">O</text><text x="241" y="78">H</text></g>
 </svg>
 </div>
-<h3><a href="/trazo/">Trazo<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<h3><a href="/trazo/">Trazo</a></h3>
 <p data-en="Draw organic molecules, switch between three representations and check their names. Export your drawings as PNG or SVG.">Dibuja moléculas orgánicas, cambia entre tres representaciones y comprueba su nombre. Exporta los dibujos en PNG o SVG.</p>
 <a class="source" href="https://github.com/alvaroiregui/trazo"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span data-en="View source">Ver código</span></a>
 </article>
@@ -123,7 +121,7 @@ footer{padding:21px 0 32px;border-top:1px solid var(--line);margin-top:42px;font
  <g transform="translate(174 28) rotate(7 42 43)"><rect width="83" height="88" rx="11" fill="currentColor"/><g fill="#fff"><text x="10" y="20" font-size="14">17</text><text x="41.5" y="63" text-anchor="middle" font-weight="600" font-size="39">Cl</text></g></g>
 </svg>
 </div>
-<h3><a href="/quimilab/">QuimiLab<svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<h3><a href="/quimilab/">QuimiLab</a></h3>
 <p data-en="Practise the periodic table and inorganic nomenclature in short quizzes for Spanish secondary school years 2 and 4. Review mistakes after each round.">Practica la tabla periódica y la formulación inorgánica en partidas de 2.º y 4.º de ESO. Repasa los errores al terminar cada ronda.</p>
 <a class="source" href="https://github.com/alvaroiregui/quimilab"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span data-en="View source">Ver código</span></a>
 </article>
@@ -139,14 +137,14 @@ footer{padding:21px 0 32px;border-top:1px solid var(--line);margin-top:42px;font
  <circle cx="221" cy="39" r="5"/><circle cx="237" cy="23" r="3"/>
 </svg>
 </div>
-<h3><a href="/estequiometria/"><span data-en="Stoichiometry">Estequiometría</span><svg class="arrow" aria-hidden="true"><use href="#out"/></svg></a></h3>
+<h3><a href="/estequiometria/"><span data-en="Stoichiometry">Estequiometría</span></a></h3>
 <p data-en="Use interactive diagrams to trace a path between mass, moles, volume and concentration in reactions and solutions.">Sigue paso a paso la relación entre masa, moles, volumen y concentración con esquemas interactivos de reacciones y disoluciones.</p>
 <a class="source" href="https://github.com/alvaroiregui/estequiometria"><svg width="17" height="17" aria-hidden="true"><use href="#code"/></svg><span data-en="View source">Ver código</span></a>
 </article>
 </div>
 </section>
 </main>
-<footer><span>© Álvaro Iregui</span><a class="gh" href="https://github.com/alvaroiregui?tab=repositories"><span data-en="All repositories">Todos los repositorios</span><svg width="15" height="15" aria-hidden="true"><use href="#out"/></svg></a></footer>
+<footer><span>© Álvaro Iregui</span><a class="gh" href="https://github.com/alvaroiregui?tab=repositories"><span data-en="All repositories">Todos los repositorios</span></a></footer>
 <script>
 const languages=document.querySelectorAll('.languages button');
 function translate(lang){
