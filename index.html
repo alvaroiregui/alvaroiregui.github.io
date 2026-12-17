@@ -29,7 +29,7 @@ nav{gap:20px;font-size:14px;font-weight:600}
 .languages [aria-pressed=true]{background:#e8f1fa;color:#20598d}
 .hero{display:flex;align-items:center;justify-content:space-between;padding:clamp(35px,4.6vw,65px) 0}
 .intro{flex:1}
-h1{font-size:clamp(48px,5.6vw,76px);line-height:1.04;letter-spacing:-.066em;font-weight:650}
+h1{font-size:clamp(48px,5.6vw,76px);line-height:1.04;letter-spacing:-.052em;font-weight:650}
 em{display:block;color:var(--blue);font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.05em;font-size:1.08em}
 .intro p{font-size:clamp(16px,1.42vw,19px);color:var(--muted);max-width:540px;line-height:1.55;margin-top:20px;text-wrap:pretty}
 .orbit{width:37%;max-width:390px;margin-right:2%;color:var(--blue)}
@@ -37,14 +37,13 @@ h2{gap:20px;font-size:14px;letter-spacing:.11em;text-transform:uppercase;font-we
 h2:after{content:'';height:1px;background:var(--line);flex:1}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,32px)}
 article{display:flex;flex-direction:column;position:relative;min-width:0}
-.cover{border-radius:16px;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(var(--dot) .8px,transparent 1px) center/16px 16px,var(--paper);aspect-ratio:2.05}
+.cover{position:relative;border-radius:16px;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:radial-gradient(var(--dot) .8px,transparent 1px) center/16px 16px,var(--paper);aspect-ratio:2.05}
 .sky{--paper:#e9f2fb;--dot:#cddff1;color:#235781}
 .lilac{--paper:#f0edfc;--dot:#ddd7f3;color:#584497}
 .mint{--paper:#e6f5f0;--dot:#cde7df;color:#176756}
 .cover svg{width:100%;height:100%;position:absolute;inset:0;transition:transform .24s ease}
-.cover{position:relative}
 h3{font-size:clamp(21px,2.05vw,26px);font-weight:650;letter-spacing:-.045em;line-height:1.15;margin:19px 0 10px}
-h3 a{gap:6px}
+h3 a{gap:6px;overflow-wrap:anywhere}
 h3 a:after{position:absolute;content:'';inset:0;z-index:1;border-radius:15px}
 .arrow{width:22px;height:22px;flex-shrink:0;transition:transform .2s}
 article:has(h3 a:is(:hover,:focus-visible)) .cover svg{transform:scale(1.055)}
@@ -106,7 +105,7 @@ footer{padding:21px 0 32px;border-top:1px solid var(--line);margin-top:42px;font
 <div class="grid">
 <article>
 <div class="cover sky">
-<svg viewBox="0 0 340 166" aria-hidden="true">
+<svg viewBox="-20 -21 407 198" aria-hidden="true">
  <g stroke="currentColor" stroke-width="3.3" stroke-linecap="round" fill="none" stroke-linejoin="round">
  <path d="M142 39 180 61V105L142 127 104 105V61ZM113 66l29-17m29 18v32m-58 1 29 17M180 61l38-22 26 15M214 41V16m8 25V16" transform="translate(-6 10)"/>
  </g>
